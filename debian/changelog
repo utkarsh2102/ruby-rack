@@ -1,3 +1,13 @@
+ruby-rack (1.3.5-1) unstable; urgency=low
+
+  * New upstream release.
+  * Fix my email address.
+  * Fix priority of transitional packages.
+  * TESTS ARE DISABLED: many dependencies required for tests are not
+    packaged yet.
+
+ -- Lucas Nussbaum <lucas@debian.org>  Wed, 21 Dec 2011 10:52:37 +0100
+
 ruby-rack (1.3.1-1) unstable; urgency=low
 
   * New upstream release: 1.3.1
