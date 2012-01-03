@@ -57,6 +57,7 @@ module Rack
     def post(uri, opts={})   request("POST", uri, opts)   end
     def put(uri, opts={})    request("PUT", uri, opts)    end
     def delete(uri, opts={}) request("DELETE", uri, opts) end
+    def head(uri, opts={})   request("HEAD", uri, opts)   end
 
     def request(method="GET", uri="", opts={})
       env = self.class.env_for(uri, opts.merge(:method => method))
@@ -182,7 +183,7 @@ module Rack
     end
 
     def empty?
-      [201, 204, 304].include? status
+      [201, 204, 205, 304].include? status
     end
   end
 end

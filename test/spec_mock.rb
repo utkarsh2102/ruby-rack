@@ -42,7 +42,7 @@ describe Rack::MockRequest do
     env["mock.postdata"].should.be.empty
   end
 
-  should "allow GET/POST/PUT/DELETE" do
+  should "allow GET/POST/PUT/DELETE/HEAD" do
     res = Rack::MockRequest.new(app).get("", :input => "foo")
     env = YAML.load(res.body)
     env["REQUEST_METHOD"].should.equal "GET"
@@ -58,6 +58,10 @@ describe Rack::MockRequest do
     res = Rack::MockRequest.new(app).delete("", :input => "foo")
     env = YAML.load(res.body)
     env["REQUEST_METHOD"].should.equal "DELETE"
+
+    res = Rack::MockRequest.new(app).head("", :input => "foo")
+    env = YAML.load(res.body)
+    env["REQUEST_METHOD"].should.equal "HEAD"
 
     Rack::MockRequest.env_for("/", :method => "OPTIONS")["REQUEST_METHOD"].
       should.equal "OPTIONS"
@@ -175,7 +179,8 @@ describe Rack::MockRequest do
     env["QUERY_STRING"].should.equal ""
     env["PATH_INFO"].should.equal "/foo"
     env["CONTENT_TYPE"].should.equal "multipart/form-data; boundary=AaB03x"
-    env["mock.postdata"].length.should.equal 206
+    # The gsub accounts for differences in YAMLs affect on the data.
+    env["mock.postdata"].gsub("\r", "").length.should.equal 206
   end
 
   should "behave valid according to the Rack spec" do
@@ -188,7 +193,7 @@ describe Rack::MockRequest do
   should "call close on the original body object" do
     called = false
     body   = Rack::BodyProxy.new(['hi']) { called = true }
-    capp   = proc { |e| [200, {'Content-Type' => 'text/plain '}, body] }
+    capp   = proc { |e| [200, {'Content-Type' => 'text/plain'}, body] }
     called.should.equal false
     Rack::MockRequest.new(capp).get('/', :lint => true)
     called.should.equal true

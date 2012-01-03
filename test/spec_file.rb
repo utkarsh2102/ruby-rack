@@ -22,6 +22,23 @@ describe Rack::File do
     res["Last-Modified"].should.equal File.mtime(path).httpdate
   end
 
+  should "return 304 if file isn't modified since last serve" do
+    path = File.join(DOCROOT, "/cgi/test")
+    res = Rack::MockRequest.new(Rack::Lint.new(Rack::File.new(DOCROOT))).
+      get("/cgi/test", 'HTTP_IF_MODIFIED_SINCE' => File.mtime(path).httpdate)
+
+    res.status.should.equal 304
+    res.body.should.be.empty
+  end
+
+  should "return the file if it's modified since last serve" do
+    path = File.join(DOCROOT, "/cgi/test")
+    res = Rack::MockRequest.new(Rack::Lint.new(Rack::File.new(DOCROOT))).
+      get("/cgi/test", 'HTTP_IF_MODIFIED_SINCE' => (File.mtime(path) - 100).httpdate)
+
+    res.should.be.ok
+  end
+
   should "serve files with URL encoded filenames" do
     res = Rack::MockRequest.new(Rack::Lint.new(Rack::File.new(DOCROOT))).
       get("/cgi/%74%65%73%74") # "/cgi/test"
@@ -30,18 +47,29 @@ describe Rack::File do
     res.should =~ /ruby/
   end
 
-  should "not allow directory traversal" do
+  should "allow safe directory traversal" do
     req = Rack::MockRequest.new(Rack::Lint.new(Rack::File.new(DOCROOT)))
-    res = req.get("/cgi/../test")
+
+    res = req.get('/cgi/../cgi/test')
+    res.should.be.successful
+
+    res = req.get('.')
+    res.should.be.not_found
+
+    res = req.get("test/..")
+    res.should.be.not_found
+  end
+
+  should "not allow unsafe directory traversal" do
+    req = Rack::MockRequest.new(Rack::Lint.new(Rack::File.new(DOCROOT)))
+
+    res = req.get("/../README")
     res.should.be.forbidden
 
     res = req.get("../test")
     res.should.be.forbidden
 
     res = req.get("..")
-    res.should.be.forbidden
-
-    res = req.get("test/..")
     res.should.be.forbidden
   end
 
@@ -57,11 +85,18 @@ describe Rack::File do
     res.should.be.not_found
   end
 
-  should "not allow directory traversal with encoded periods" do
+  should "not allow unsafe directory traversal with encoded periods" do
     res = Rack::MockRequest.new(Rack::Lint.new(Rack::File.new(DOCROOT))).
       get("/%2E%2E/README")
 
     res.should.be.forbidden
+  end
+
+  should "allow safe directory traversal with encoded periods" do
+    res = Rack::MockRequest.new(Rack::Lint.new(Rack::File.new(DOCROOT))).
+      get("/cgi/%2E%2E/cgi/test")
+
+    res.should.be.successful
   end
 
   should "404 if it can't find the file" do
@@ -113,10 +148,25 @@ describe Rack::File do
     env = Rack::MockRequest.env_for("/cgi/test")
     status, heads, _ = Rack::File.new(DOCROOT, 'public, max-age=38').call(env)
 
-    path = File.join(DOCROOT, "/cgi/test")
-
     status.should.equal 200
     heads['Cache-Control'].should.equal 'public, max-age=38'
+  end
+
+  should "only support GET and HEAD requests" do
+    req = Rack::MockRequest.new(Rack::Lint.new(Rack::File.new(DOCROOT)))
+
+    forbidden = %w[post put delete]
+    forbidden.each do |method|
+
+      res = req.send(method, "/cgi/test")
+      res.should.be.forbidden
+    end
+
+    allowed = %w[get head]
+    allowed.each do |method|
+      res = req.send(method, "/cgi/test")
+      res.should.be.successful
+    end
   end
 
 end
