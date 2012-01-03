@@ -13,6 +13,7 @@ module Rack
 
   class File
     SEPS = Regexp.union(*[::File::SEPARATOR, ::File::ALT_SEPARATOR].compact)
+    ALLOWED_VERBS = %w[GET HEAD]
 
     attr_accessor :root
     attr_accessor :path
@@ -32,10 +33,24 @@ module Rack
     F = ::File
 
     def _call(env)
+      unless ALLOWED_VERBS.include? env["REQUEST_METHOD"]
+        return fail(403, "Forbidden")
+      end
+
       @path_info = Utils.unescape(env["PATH_INFO"])
       parts = @path_info.split SEPS
 
-      return fail(403, "Forbidden")  if parts.include? ".."
+      parts.inject(0) do |depth, part|
+        case part
+        when '', '.'
+          depth
+        when '..'
+          return fail(403, "Forbidden") if depth - 1 < 0
+          depth - 1
+        else
+          depth + 1
+        end
+      end
 
       @path = F.join(@root, *parts)
 
@@ -53,21 +68,23 @@ module Rack
     end
 
     def serving(env)
+      last_modified = F.mtime(@path).httpdate
+      return [304, {}, []] if env['HTTP_IF_MODIFIED_SINCE'] == last_modified
+      response = [
+        200,
+        {
+          "Last-Modified"  => last_modified,
+          "Content-Type"   => Mime.mime_type(F.extname(@path), 'text/plain')
+        },
+        env["REQUEST_METHOD"] == "HEAD" ? [] : self
+      ]
+      response[1].merge! 'Cache-Control' => @cache_control if @cache_control
+
       # NOTE:
       #   We check via File::size? whether this file provides size info
       #   via stat (e.g. /proc files often don't), otherwise we have to
       #   figure it out by reading the whole file into memory.
       size = F.size?(@path) || Utils.bytesize(F.read(@path))
-
-      response = [
-        200,
-        {
-          "Last-Modified"  => F.mtime(@path).httpdate,
-          "Content-Type"   => Mime.mime_type(F.extname(@path), 'text/plain')
-        },
-        self
-      ]
-      response[1].merge! 'Cache-Control' => @cache_control if @cache_control
 
       ranges = Rack::Utils.byte_ranges(env, size)
       if ranges.nil? || ranges.length > 1
