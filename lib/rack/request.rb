@@ -252,8 +252,8 @@ module Rack
       hash   = @env["rack.request.cookie_hash"] ||= {}
       string = @env["HTTP_COOKIE"]
 
-      hash.clear unless string
       return hash if string == @env["rack.request.cookie_string"]
+      hash.clear
 
       # According to RFC 2109:
       #   If multiple cookies satisfy the criteria above, they are ordered in
@@ -264,7 +264,8 @@ module Rack
       @env["rack.request.cookie_string"] = string
       hash
     rescue => error
-      raise error.class, "cannot parse Cookie header: #{error.message}"
+      error.message.replace "cannot parse Cookie header: #{error.message}"
+      raise
     end
 
     def xhr?
