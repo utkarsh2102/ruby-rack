@@ -1,9 +1,12 @@
-ruby-rack (1.4.1-1) unstable; urgency=low
+ruby-rack (1.4.1-1) UNRELEASED; urgency=low
 
-  * New upstream version 1.4.1
-  * Update patch handling: Add source/local-options
+  * New Upstream version 1.4.1
+  * Bump standard version: 3.9.3
+  * Add Build-Depends: rake, bacon, ruby-memcache-client, thin
+  * Add d/s/local-options: Update patch handling
+  * Update ruby-tests.rb to ruby-tests.rake: running full test
 
- -- Youhei SASAKI <uwabami@gfd-dennou.org>  Wed, 07 Mar 2012 00:45:31 +0900
+ -- Youhei SASAKI <uwabami@gfd-dennou.org>  Wed, 07 Mar 2012 01:00:16 +0900
 
 ruby-rack (1.4.0-1) unstable; urgency=low
 
