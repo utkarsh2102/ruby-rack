@@ -1,3 +1,9 @@
+ruby-rack (1.4.1-2) unstable; urgency=low
+
+  * Bump build dependency on gem2deb to >= 0.3.0~
+
+ -- Antonio Terceiro <terceiro@debian.org>  Mon, 25 Jun 2012 15:07:51 -0300
+
 ruby-rack (1.4.1-1) unstable; urgency=low
 
   * New Upstream version 1.4.1
