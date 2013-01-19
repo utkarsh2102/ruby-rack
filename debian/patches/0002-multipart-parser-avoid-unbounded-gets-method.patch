@@ -6,7 +6,7 @@ Malicious clients may send excessively long lines
 to trigger out-of-memory errors in a Rack web server.
 
 Origin: upstream, https://github.com/rack/rack/commit/f95113402b7239f225282806673e1b6424522b18
-Bug: https://bugzilla.redhat.com/show_bug.cgi?id=895282
+Bug: https://security-tracker.debian.org/tracker/CVE-2013-0183
 Bug-Debian: http://bugs.debian.org/698440
 
 ---

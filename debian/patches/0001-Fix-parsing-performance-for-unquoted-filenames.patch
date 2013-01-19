@@ -5,7 +5,7 @@ Subject: Fix parsing performance for unquoted filenames
 Special thanks to Paul Rogers & Eric Wong
 
 Origin: upstream, https://github.com/rack/rack/commit/4fc44671b3cad569421f4f8b775c0590b86f575e
-Bug: https://bugzilla.redhat.com/show_bug.cgi?id=895277
+Bug: https://security-tracker.debian.org/tracker/CVE-2012-6109
 Bug-Debian: http://bugs.debian.org/698440
 
 ---

@@ -16,7 +16,7 @@ Subject: Reimplement auth scheme fix
  * Probably missed a bunch, but that'll have to do
 
 Origin: upstream, https://github.com/rack/rack/commit/87df8796a6e4555ec8fd3817c419c6b44b7ca459
-Bug: https://bugzilla.redhat.com/show_bug.cgi?id=895384
+Bug: https://security-tracker.debian.org/tracker/CVE-2013-0184
 Bug-Debian: http://bugs.debian.org/698440
 
 ---
