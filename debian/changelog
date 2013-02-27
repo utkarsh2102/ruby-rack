@@ -1,11 +1,18 @@
-ruby-rack (1.4.1-3) unstable; urgency=low
+ruby-rack (1.4.1-2.1) unstable; urgency=high
 
+  [ KURASHIKI Satoru ]
+  * Non-maintainer upload.
+  * Create cherry-picked patches for Security Fix (Closes: #700173 #700226).
+    - CVE-2013-0262: 0004-Prevent-symlink-path-traversals.patch
+    - CVE-2013-0263: 0005-Use-secure_compare-for-hmac-comparison.patch
+
+  [ Youhei SASAKI ]
   * Create cherry-picked patches for Security Fix (Closes: #698440).
     - CVE-2012-6109: 0001-Fix-parsing-performance-for-unquoted-filenames.patch
     - CVE-2013-0183: 0002-multipart-parser-avoid-unbounded-gets-method.patch
     - CVE-2013-0184: 0003-Reimplement-auth-scheme-fix.patch
 
- -- Youhei SASAKI <uwabami@gfd-dennou.org>  Sun, 20 Jan 2013 05:09:07 +0900
+ -- KURASHIKI Satoru <lurdan@gmail.com>  Wed, 20 Feb 2013 20:56:31 +0900
 
 ruby-rack (1.4.1-2) unstable; urgency=low
 
