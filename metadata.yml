@@ -1,13 +1,13 @@
 --- !ruby/object:Gem::Specification 
 name: rack
 version: !ruby/object:Gem::Version 
-  hash: 5
+  hash: 7
   prerelease: 
   segments: 
   - 1
-  - 4
-  - 1
-  version: 1.4.1
+  - 5
+  - 2
+  version: 1.5.2
 platform: ruby
 authors: 
 - Christian Neukirchen
@@ -15,7 +15,7 @@ autorequire:
 bindir: bin
 cert_chain: []
 
-date: 2012-01-23 00:00:00 Z
+date: 2013-02-08 00:00:00 Z
 dependencies: 
 - !ruby/object:Gem::Dependency 
   name: bacon
@@ -45,66 +45,6 @@ dependencies:
         version: "0"
   type: :development
   version_requirements: *id002
-- !ruby/object:Gem::Dependency 
-  name: ruby-fcgi
-  prerelease: false
-  requirement: &id003 !ruby/object:Gem::Requirement 
-    none: false
-    requirements: 
-    - - ">="
-      - !ruby/object:Gem::Version 
-        hash: 3
-        segments: 
-        - 0
-        version: "0"
-  type: :development
-  version_requirements: *id003
-- !ruby/object:Gem::Dependency 
-  name: memcache-client
-  prerelease: false
-  requirement: &id004 !ruby/object:Gem::Requirement 
-    none: false
-    requirements: 
-    - - ">="
-      - !ruby/object:Gem::Version 
-        hash: 3
-        segments: 
-        - 0
-        version: "0"
-  type: :development
-  version_requirements: *id004
-- !ruby/object:Gem::Dependency 
-  name: mongrel
-  prerelease: false
-  requirement: &id005 !ruby/object:Gem::Requirement 
-    none: false
-    requirements: 
-    - - ">="
-      - !ruby/object:Gem::Version 
-        hash: 1923831981
-        segments: 
-        - 1
-        - 2
-        - 0
-        - pre
-        - 2
-        version: 1.2.0.pre2
-  type: :development
-  version_requirements: *id005
-- !ruby/object:Gem::Dependency 
-  name: thin
-  prerelease: false
-  requirement: &id006 !ruby/object:Gem::Requirement 
-    none: false
-    requirements: 
-    - - ">="
-      - !ruby/object:Gem::Version 
-        hash: 3
-        segments: 
-        - 0
-        version: "0"
-  type: :development
-  version_requirements: *id006
 description: |
   Rack provides a minimal, modular and adaptable interface for developing
   web applications in Ruby.  By wrapping HTTP requests and responses in
@@ -112,7 +52,7 @@ description: |
   servers, web frameworks, and software in between (the so-called
   middleware) into a single method call.
   
-  Also see http://rack.rubyforge.org.
+  Also see http://rack.github.com/.
 
 email: chneukirchen@gmail.com
 executables: 
@@ -124,7 +64,10 @@ extra_rdoc_files:
 - KNOWN-ISSUES
 files: 
 - bin/rackup
+- contrib/rack.png
+- contrib/rack.svg
 - contrib/rack_logo.svg
+- contrib/rdoc.css
 - example/lobster.ru
 - example/protectedlobster.rb
 - example/protectedlobster.ru
@@ -137,6 +80,7 @@ files:
 - lib/rack/auth/digest/request.rb
 - lib/rack/backports/uri/common_18.rb
 - lib/rack/backports/uri/common_192.rb
+- lib/rack/backports/uri/common_193.rb
 - lib/rack/body_proxy.rb
 - lib/rack/builder.rb
 - lib/rack/cascade.rb
@@ -189,12 +133,20 @@ files:
 - lib/rack/showstatus.rb
 - lib/rack/static.rb
 - lib/rack/urlmap.rb
+- lib/rack/utils/okjson.rb
 - lib/rack/utils.rb
 - lib/rack.rb
 - test/builder/anything.rb
 - test/builder/comment.ru
 - test/builder/end.ru
+- test/builder/line.ru
 - test/builder/options.ru
+- test/cgi/assets/folder/test.js
+- test/cgi/assets/fonts/font.eot
+- test/cgi/assets/images/image.png
+- test/cgi/assets/index.html
+- test/cgi/assets/javascripts/app.js
+- test/cgi/assets/stylesheets/app.css
 - test/cgi/lighttpd.conf
 - test/cgi/rackup_stub.rb
 - test/cgi/sample_rackup.ru
@@ -250,6 +202,7 @@ files:
 - test/spec_lock.rb
 - test/spec_logger.rb
 - test/spec_methodoverride.rb
+- test/spec_mime.rb
 - test/spec_mock.rb
 - test/spec_mongrel.rb
 - test/spec_multipart.rb
@@ -272,6 +225,7 @@ files:
 - test/spec_urlmap.rb
 - test/spec_utils.rb
 - test/spec_webrick.rb
+- test/static/another/index.html
 - test/static/index.html
 - test/testrequest.rb
 - test/unregistered_handler/rack/handler/unregistered.rb
@@ -282,9 +236,9 @@ files:
 - Rakefile
 - README.rdoc
 - SPEC
-homepage: http://rack.rubyforge.org
-licenses: []
-
+homepage: http://rack.github.com/
+licenses: 
+- MIT
 post_install_message: 
 rdoc_options: []
 
@@ -311,7 +265,7 @@ required_rubygems_version: !ruby/object:Gem::Requirement
 requirements: []
 
 rubyforge_project: rack
-rubygems_version: 1.8.12
+rubygems_version: 1.8.24
 signing_key: 
 specification_version: 3
 summary: a modular Ruby webserver interface
@@ -340,6 +294,7 @@ test_files:
 - test/spec_lock.rb
 - test/spec_logger.rb
 - test/spec_methodoverride.rb
+- test/spec_mime.rb
 - test/spec_mock.rb
 - test/spec_mongrel.rb
 - test/spec_multipart.rb
@@ -362,3 +317,4 @@ test_files:
 - test/spec_urlmap.rb
 - test/spec_utils.rb
 - test/spec_webrick.rb
+has_rdoc: 
