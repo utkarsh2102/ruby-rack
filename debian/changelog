@@ -1,3 +1,11 @@
+ruby-rack (1.5.2-2) unstable; urgency=medium
+
+  * Team upload.
+  * Rebuild with recent gem2deb to make package visible to Rubygems on all
+    Ruby interpreters
+
+ -- Antonio Terceiro <terceiro@debian.org>  Thu, 24 Jul 2014 19:24:55 -0300
+
 ruby-rack (1.5.2-1) unstable; urgency=low
 
   * Team upload.
