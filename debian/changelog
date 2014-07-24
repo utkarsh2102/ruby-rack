@@ -4,6 +4,7 @@ ruby-rack (1.5.2-2) unstable; urgency=medium
   * Rebuild with recent gem2deb to make package visible to Rubygems on all
     Ruby interpreters
   * Drop transitional packages
+  * Add autopkgtest smoke test
 
  -- Antonio Terceiro <terceiro@debian.org>  Thu, 24 Jul 2014 19:24:55 -0300
 

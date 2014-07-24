@@ -9,6 +9,7 @@ Vcs-Git: git://anonscm.debian.org/pkg-ruby-extras/ruby-rack.git
 Vcs-Browser: http://anonscm.debian.org/gitweb?p=pkg-ruby-extras/ruby-rack.git;a=summary
 Homepage: http://rack.rubyforge.org
 XS-Ruby-Versions: all
+Testsuite: autopkgtest
 
 Package: ruby-rack
 Architecture: all
