@@ -2,6 +2,7 @@ ruby-rack (1.5.2-3) unstable; urgency=medium
 
   * add myself to Uploaders:
   * debian/ruby-tests.rake: run all tests instead of a subset of them
+  * debian/tests/control: add a gem2deb-test-runner test
 
  -- Antonio Terceiro <terceiro@debian.org>  Fri, 17 Oct 2014 09:41:28 -0300
 

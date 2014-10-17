@@ -1,9 +1,6 @@
 Tests: smoke-test
 Depends: @, curl
 
-# Tests: test-with-dependencies
-# Depends: @, @builddeps@, g++, make
-
-# Tests: test-with-restrictions
-# Restrictions: allow-stderr needs-root break-testbed rw-build-tree
-
+Test-Command: gem2deb-test-runner
+Depends: @, gem2deb-test-runner, rake, ruby-bacon, ruby-memcache-client, thin
+Restrictions: allow-stderr
