@@ -1,9 +1,9 @@
-ruby-rack (1.5.2-3) UNRELEASED; urgency=medium
+ruby-rack (1.5.2-3) unstable; urgency=medium
 
   * add myself to Uploaders:
   * debian/ruby-tests.rake: run all tests instead of a subset of them
 
- -- Antonio Terceiro <terceiro@debian.org>  Fri, 17 Oct 2014 09:37:36 -0300
+ -- Antonio Terceiro <terceiro@debian.org>  Fri, 17 Oct 2014 09:41:28 -0300
 
 ruby-rack (1.5.2-2) unstable; urgency=medium
 
