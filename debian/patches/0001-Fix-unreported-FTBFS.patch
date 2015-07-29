@@ -1,0 +1,20 @@
+From: Youhei SASAKI <uwabami@gfd-dennou.org>
+Date: Wed, 29 Jul 2015 17:31:47 +0900
+Subject: Fix (unreported) FTBFS
+
+Signed-off-by: Youhei SASAKI <uwabami@gfd-dennou.org>
+---
+ lib/rack/response.rb | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/rack/response.rb b/lib/rack/response.rb
+index 2beba7a..304c55a 100644
+--- a/lib/rack/response.rb
++++ b/lib/rack/response.rb
+@@ -1,5 +1,6 @@
+ require 'rack/request'
+ require 'rack/utils'
++require 'rack/body_proxy'
+ require 'time'
+ 
+ module Rack
