@@ -1,10 +1,10 @@
-ruby-rack (1.6.4-1) UNRELEASED; urgency=medium
+ruby-rack (1.6.4-1) experimental; urgency=medium
 
   * Team upload
   * New upstream release
   * Refresh patch (part merged upstream)
 
- -- Pirate Praveen <praveen@debian.org>  Thu, 06 Aug 2015 13:45:45 +0530
+ -- Pirate Praveen <praveen@debian.org>  Fri, 07 Aug 2015 01:16:26 +0530
 
 ruby-rack (1.5.2-4) unstable; urgency=medium
 
