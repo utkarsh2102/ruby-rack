@@ -2,6 +2,7 @@ ruby-rack (1.6.4-1) UNRELEASED; urgency=medium
 
   * Team upload
   * New upstream release
+  * Refresh patch (part merged upstream)
 
  -- Pirate Praveen <praveen@debian.org>  Thu, 06 Aug 2015 13:45:45 +0530
 
