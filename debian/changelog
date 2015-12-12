@@ -1,3 +1,9 @@
+ruby-rack (1.6.4-2) unstable; urgency=medium
+
+  * Upload to unstable
+
+ -- Antonio Terceiro <terceiro@debian.org>  Sat, 12 Dec 2015 16:08:31 -0200
+
 ruby-rack (1.6.4-1) experimental; urgency=medium
 
   * Team upload
