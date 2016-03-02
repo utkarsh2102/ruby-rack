@@ -1,5 +1,6 @@
 ruby-rack (1.6.4-3) unstable; urgency=medium
 
+  * Team upload
   * Bump compat. version to 9
   * Update Debian packaging using dh-make-ruby
   * d/control:
