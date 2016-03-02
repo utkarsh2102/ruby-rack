@@ -1,3 +1,16 @@
+ruby-rack (1.6.4-3) unstable; urgency=medium
+
+  * Bump compat. version to 9
+  * Update Debian packaging using dh-make-ruby
+  * d/control:
+      Update Vcs-* fields (switch to cgit and https everywhere)
+      Bump Standards-Version to 3.9.7 (no changes)
+      Move to ruby-dalli (memcache-client is deprecated)
+        ROM for ruby-memcache-client
+        https://github.com/rack/rack/issues/1025
+
+ -- Sebastien Badia <seb@sebian.fr>  Wed, 02 Mar 2016 14:27:47 -0300
+
 ruby-rack (1.6.4-2) unstable; urgency=medium
 
   * Upload to unstable
@@ -133,7 +146,7 @@ librack-ruby (1.1.0-4) unstable; urgency=low
 
   * Team upload.
   * This package is now maintained within the Debian/Ruby Extras team.
-  * debian/control: 
+  * debian/control:
     - Added the team (and myself) to the uploaders.
     - Updated the Vcs-* fields.
   * Version the dependency between librack-ruby and librack-ruby1.8.
@@ -155,7 +168,7 @@ librack-ruby (1.1.0-2) unstable; urgency=low
   * Move to ruby1.9.1 (Closes: #569884).
   * Removed unused lintian override.
   * Bumped up Standards-Version.
-  
+
  -- Sebastien Delafond <seb@debian.org>  Mon, 15 Feb 2010 19:42:49 +0100
 
 librack-ruby (1.1.0-1) unstable; urgency=low
