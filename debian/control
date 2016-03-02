@@ -10,7 +10,7 @@ Build-Depends: debhelper (>= 9~),
                gem2deb,
                rake,
                ruby-bacon,
-               ruby-memcache-client,
+               ruby-dalli,
                thin
 Standards-Version: 3.9.7
 Vcs-Git: https://anonscm.debian.org/git/pkg-ruby-extras/ruby-rack.git
