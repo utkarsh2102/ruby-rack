@@ -23,13 +23,6 @@ Package: ruby-rack
 Architecture: all
 XB-Ruby-Versions: ${ruby:Versions}
 Depends: ruby | ruby-interpreter, ${misc:Depends}, ${shlibs:Depends}
-Replaces: librack-ruby (<< 1.2.2-1~),
-          librack-ruby1.8 (<< 1.2.2-1~),
-          librack-ruby1.9.1 (<< 1.2.2-1~)
-Conflicts: librack-ruby (<< 1.2.2-1~),
-           librack-ruby1.8 (<< 1.2.2-1~),
-           librack-ruby1.9.1 (<< 1.2.2-1~)
-Provides: librack-ruby, librack-ruby1.8, librack-ruby1.9.1
 Description: modular Ruby webserver interface
  Rack provides a minimal, modular and adaptable interface for developing
  web applications in Ruby.  By wrapping HTTP requests and responses in

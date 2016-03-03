@@ -9,8 +9,9 @@ ruby-rack (1.6.4-3) unstable; urgency=medium
       Move to ruby-dalli (memcache-client is deprecated)
         ROM for ruby-memcache-client
         https://github.com/rack/rack/issues/1025
+      Remove librack-ruby* relations (those packages are long gone)
 
- -- Sebastien Badia <seb@sebian.fr>  Wed, 02 Mar 2016 14:27:47 -0300
+ -- Sebastien Badia <seb@sebian.fr>  Thu, 03 Mar 2016 16:24:53 -0300
 
 ruby-rack (1.6.4-2) unstable; urgency=medium
 
