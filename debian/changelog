@@ -1,3 +1,17 @@
+ruby-rack (1.6.4-4) unstable; urgency=medium
+
+  * Team upload.
+
+  [ Cédric Boutillier ]
+  * Use https:// in Vcs-* fields
+  * Run wrap-and-sort on packaging files
+
+  [ Christian Hofstaedtler ]
+  * Remove uninstallable ruby-memcache-client from test dependencies
+  * Bump Standards-Version to 3.9.8
+
+ -- Christian Hofstaedtler <zeha@debian.org>  Wed, 13 Jul 2016 01:59:31 +0200
+
 ruby-rack (1.6.4-3) unstable; urgency=medium
 
   * Team upload
