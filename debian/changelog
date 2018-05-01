@@ -1,4 +1,4 @@
-ruby-rack (2.0.5-1) UNRELEASED; urgency=medium
+ruby-rack (2.0.5-1) experimental; urgency=medium
 
   * Team upload
 
@@ -8,7 +8,7 @@ ruby-rack (2.0.5-1) UNRELEASED; urgency=medium
   [ Sruthi Chandran ]
   * New upstream release
 
- -- Sruthi Chandran <srud@disroot.org>  Tue, 01 May 2018 16:16:14 +0530
+ -- Sruthi Chandran <srud@disroot.org>  Tue, 01 May 2018 17:10:47 +0530
 
 ruby-rack (1.6.4-4) unstable; urgency=medium
 
