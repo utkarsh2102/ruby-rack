@@ -1,10 +1,14 @@
-ruby-rack (2.0.3-1) UNRELEASED; urgency=medium
+ruby-rack (2.0.5-1) UNRELEASED; urgency=medium
 
   * Team upload
-  * New upstream release
+
+  [ Pirate Praveen ]
   * Drop 0001-Fix-Params_Depth.patch (applied upstream)
 
- -- Pirate Praveen <praveen@debian.org>  Mon, 14 Aug 2017 15:28:31 +0530
+  [ Sruthi Chandran ]
+  * New upstream release
+
+ -- Sruthi Chandran <srud@disroot.org>  Tue, 01 May 2018 16:16:14 +0530
 
 ruby-rack (1.6.4-4) unstable; urgency=medium
 
