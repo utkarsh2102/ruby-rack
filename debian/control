@@ -5,7 +5,7 @@ Maintainer: Debian Ruby Extras Maintainers <pkg-ruby-extras-maintainers@lists.al
 Uploaders: Lucas Nussbaum <lucas@debian.org>,
            Youhei SASAKI <uwabami@gfd-dennou.org>,
            Paul van Tilburg <paulvt@debian.org>,
-Build-Depends: debhelper (>= 9~),
+Build-Depends: debhelper (>= 11~),
                gem2deb,
                rake,
                ruby-bacon,
