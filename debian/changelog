@@ -243,4 +243,3 @@ librack-ruby (0.3.0-1) unstable; urgency=low
   * Initial Release (Closes: #480035).
 
  -- Sebastien Delafond <seb@debian.org>  Wed, 07 May 2008 11:28:30 -0700
-
