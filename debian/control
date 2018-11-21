@@ -2,16 +2,18 @@ Source: ruby-rack
 Section: ruby
 Priority: optional
 Maintainer: Debian Ruby Extras Maintainers <pkg-ruby-extras-maintainers@lists.alioth.debian.org>
-Uploaders: Lucas Nussbaum <lucas@debian.org>,
-           Youhei SASAKI <uwabami@gfd-dennou.org>,
-           Paul van Tilburg <paulvt@debian.org>,
-Build-Depends: debhelper (>= 11~),
-               gem2deb,
-               rake,
-               ruby-bacon,
-               ruby-dalli,
-               thin,
-               ruby-concurrent (>= 1.0.3~)
+Uploaders:
+ Lucas Nussbaum <lucas@debian.org>,
+ Youhei SASAKI <uwabami@gfd-dennou.org>,
+ Paul van Tilburg <paulvt@debian.org>,
+Build-Depends:
+ debhelper (>= 11~),
+ gem2deb,
+ rake,
+ ruby-bacon,
+ ruby-concurrent (>= 1.0.3~),
+ ruby-dalli,
+ thin,
 Standards-Version: 4.1.4
 Vcs-Git: https://salsa.debian.org/ruby-team/ruby-rack.git
 Vcs-Browser: https://salsa.debian.org/ruby-team/ruby-rack
@@ -21,9 +23,10 @@ XS-Ruby-Versions: all
 Package: ruby-rack
 Architecture: all
 XB-Ruby-Versions: ${ruby:Versions}
-Depends: ruby | ruby-interpreter,
-         ${misc:Depends},
-         ${shlibs:Depends}
+Depends:
+ ruby | ruby-interpreter,
+ ${misc:Depends},
+ ${shlibs:Depends},
 Description: modular Ruby webserver interface
  Rack provides a minimal, modular and adaptable interface for developing
  web applications in Ruby.  By wrapping HTTP requests and responses in
