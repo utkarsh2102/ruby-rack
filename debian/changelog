@@ -1,3 +1,17 @@
+ruby-rack (2.0.5-2) experimental; urgency=medium
+
+  * CVE-2018-16471: Prevent a possible XSS vulnerability where a malicious
+    request could impact the HTTP/HTTPS scheme returned to the underlying
+    application. (Closes: #913005
+  * debian/control:
+    - Add myself to Uploaders.
+    - Bump Standards-Version to 4.2.1.
+    - wrap-and-sort -sa.
+  * Drop trailing whitespace in debian/changelog.
+  * Use HTTPS URI in debian/copyright.
+
+ -- Chris Lamb <lamby@debian.org>  Wed, 21 Nov 2018 14:58:29 +0100
+
 ruby-rack (2.0.5-1) experimental; urgency=medium
 
   * Team upload
