@@ -2,7 +2,7 @@ ruby-rack (2.0.5-2) experimental; urgency=medium
 
   * CVE-2018-16471: Prevent a possible XSS vulnerability where a malicious
     request could impact the HTTP/HTTPS scheme returned to the underlying
-    application. (Closes: #913005
+    application. (Closes: #913005)
   * debian/control:
     - Add myself to Uploaders.
     - Bump Standards-Version to 4.2.1.
