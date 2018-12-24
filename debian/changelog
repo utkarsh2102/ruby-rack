@@ -1,3 +1,10 @@
+ruby-rack (2.0.6-1) experimental; urgency=medium
+
+  * Team upload
+  * New upstream release
+
+ -- Sruthi Chandran <srud@disroot.org>  Mon, 24 Dec 2018 22:11:29 +0530
+
 ruby-rack (2.0.5-2) experimental; urgency=medium
 
   * CVE-2018-16471: Prevent a possible XSS vulnerability where a malicious
