@@ -2,6 +2,7 @@ ruby-rack (2.0.6-1) experimental; urgency=medium
 
   * Team upload
   * New upstream release
+  * Remove CVE-2018-16471.patch already applied upstream
 
  -- Sruthi Chandran <srud@disroot.org>  Mon, 24 Dec 2018 22:11:29 +0530
 
