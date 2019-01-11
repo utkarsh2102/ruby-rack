@@ -1,3 +1,11 @@
+ruby-rack (2.0.6-3) unstable; urgency=medium
+
+  * Team upload.
+  * add Breaks: ruby-sinatra (<< 2), as ruby-sinatra 1.x does not work with
+    ruby-rack 2.
+
+ -- Antonio Terceiro <terceiro@debian.org>  Fri, 11 Jan 2019 10:11:26 -0300
+
 ruby-rack (2.0.6-2) unstable; urgency=medium
 
   * Team upload
