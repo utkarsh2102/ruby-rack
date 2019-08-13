@@ -1,3 +1,9 @@
+ruby-rack (2.0.7-2) UNRELEASED; urgency=medium
+
+  * Add salsa-ci.yml
+
+ -- Utkarsh Gupta <guptautkarsh2102@gmail.com>  Tue, 13 Aug 2019 06:43:59 +0530
+
 ruby-rack (2.0.7-1) experimental; urgency=medium
 
   * Team upload
