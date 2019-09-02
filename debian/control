@@ -8,14 +8,14 @@ Uploaders:
  Youhei SASAKI <uwabami@gfd-dennou.org>,
  Paul van Tilburg <paulvt@debian.org>,
 Build-Depends:
- debhelper (>= 11~),
+ debhelper-compat (= 12),
  gem2deb,
  rake,
  ruby-bacon,
  ruby-concurrent (>= 1.0.3~),
  ruby-dalli,
  thin,
-Standards-Version: 4.3.0
+Standards-Version: 4.4.0
 Vcs-Git: https://salsa.debian.org/ruby-team/ruby-rack.git
 Vcs-Browser: https://salsa.debian.org/ruby-team/ruby-rack
 Homepage: https://rack.github.io/
