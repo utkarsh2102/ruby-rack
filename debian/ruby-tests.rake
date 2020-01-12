@@ -1,7 +1,13 @@
 # -*- mode: ruby; coding: utf-8 -*-
-require 'rbconfig' unless defined? RbConfig
-ruby = File.join(RbConfig::CONFIG['bindir'], RbConfig::CONFIG['ruby_install_name'])
 
-task :default do
-  sh "#{ruby} /usr/bin/bacon -I./test -w -a"
+require "rake/testtask"
+
+desc "Run all the tests"
+task default: :test
+
+Rake::TestTask.new("test") do |t|
+  t.libs << "test"
+  t.test_files = FileList["test/**/*_test.rb", "test/**/spec_*.rb", "test/gemloader.rb"]
+  t.warning = false
+  t.verbose = true
 end
