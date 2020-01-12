@@ -1,9 +1,9 @@
-ruby-rack (2.1.1-1) unstable; urgency=medium
+ruby-rack (2.1.1-1) experimental; urgency=medium
 
   * Team upload
   * New upstream version 2.1.1
   * Bump Standards-Version to 4.4.1 (no changes needed)
-  * Switch test to minitest
+  * Switch test to minitest (but disable tests because build deps not packaged)
   * Switch to github tarballs for tests
 
  -- Pirate Praveen <praveen@debian.org>  Sun, 12 Jan 2020 20:00:24 +0530
