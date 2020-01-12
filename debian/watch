@@ -1,2 +1,2 @@
 version=3
-https://gemwatch.debian.net/rack .*/rack-(.*).tar.gz
+  https://github.com/rack/rack/tags .*/v?(\d\S*)\.tar\.gz
