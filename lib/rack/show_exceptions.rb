@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 require 'ostruct'
 require 'erb'
 require 'rack/request'
@@ -57,7 +55,7 @@ module Rack
     private :accepts_html?
 
     def dump_exception(exception)
-      string = "#{exception.class}: #{exception.message}\n".dup
+      string = "#{exception.class}: #{exception.message}\n"
       string << exception.backtrace.map { |l| "\t#{l}" }.join("\n")
       string
     end
@@ -79,13 +77,13 @@ module Rack
           frame.function = $4
 
           begin
-            lineno = frame.lineno - 1
+            lineno = frame.lineno-1
             lines = ::File.readlines(frame.filename)
-            frame.pre_context_lineno = [lineno - CONTEXT, 0].max
+            frame.pre_context_lineno = [lineno-CONTEXT, 0].max
             frame.pre_context = lines[frame.pre_context_lineno...lineno]
             frame.context_line = lines[lineno].chomp
-            frame.post_context_lineno = [lineno + CONTEXT, lines.size].min
-            frame.post_context = lines[lineno + 1..frame.post_context_lineno]
+            frame.post_context_lineno = [lineno+CONTEXT, lines.size].min
+            frame.post_context = lines[lineno+1..frame.post_context_lineno]
           rescue
           end
 
@@ -95,11 +93,7 @@ module Rack
         end
       }.compact
 
-      template.result(binding)
-    end
-
-    def template
-      TEMPLATE
+      TEMPLATE.result(binding)
     end
 
     def h(obj)                  # :nodoc:
@@ -113,8 +107,8 @@ module Rack
 
     # :stopdoc:
 
-    # adapted from Django <www.djangoproject.com>
-    # Copyright (c) Django Software Foundation and individual contributors.
+    # adapted from Django <djangoproject.com>
+    # Copyright (c) 2005, the Lawrence Journal-World
     # Used under the modified BSD license:
     # http://www.xfree86.org/3.3.6/COPYRIGHT2.html#5
     TEMPLATE = ERB.new(<<-'HTML'.gsub(/^      /, ''))
@@ -369,7 +363,7 @@ module Rack
                 <% env.sort_by { |k, v| k.to_s }.each { |key, val| %>
                 <tr>
                   <td><%=h key %></td>
-                  <td class="code"><div><%=h val.inspect %></div></td>
+                  <td class="code"><div><%=h val %></div></td>
                 </tr>
                 <% } %>
             </tbody>

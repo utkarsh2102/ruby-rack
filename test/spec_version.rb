@@ -1,6 +1,5 @@
-# frozen_string_literal: true
-
-require 'minitest/global_expectations/autorun'
+# -*- encoding: utf-8 -*-
+require 'minitest/autorun'
 require 'rack'
 
 describe Rack do

@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 require 'rack/request'
 require 'rack/utils'
 require 'rack/body_proxy'
@@ -25,34 +23,32 @@ module Rack
     attr_reader :header
     alias headers header
 
-    CHUNKED = 'chunked'
-    STATUS_WITH_NO_ENTITY_BODY = Utils::STATUS_WITH_NO_ENTITY_BODY
+    CHUNKED = 'chunked'.freeze
 
-    def initialize(body = nil, status = 200, header = {})
+    def initialize(body=[], status=200, header={})
       @status = status.to_i
-      @header = Utils::HeaderHash.new(header)
+      @header = Utils::HeaderHash.new.merge(header)
 
-      @writer = self.method(:append)
+      @writer  = lambda { |x| @body << x }
+      @block   = nil
+      @length  = 0
 
-      @block = nil
-      @length = 0
+      @body = []
 
-      # Keep track of whether we have expanded the user supplied body.
-      if body.nil?
-        @body = []
-        @buffered = true
-      elsif body.respond_to?(:to_str)
-        @body = [body]
-        @buffered = true
+      if body.respond_to? :to_str
+        write body.to_str
+      elsif body.respond_to?(:each)
+        body.each { |part|
+          write part.to_s
+        }
       else
-        @body = body
-        @buffered = false
+        raise TypeError, "stringable or iterable required"
       end
 
-      yield self if block_given?
+      yield self  if block_given?
     end
 
-    def redirect(target, status = 302)
+    def redirect(target, status=302)
       self.status = status
       self.location = target
     end
@@ -62,45 +58,41 @@ module Rack
     end
 
     def finish(&block)
-      if STATUS_WITH_NO_ENTITY_BODY[status.to_i]
+      @block = block
+
+      if [204, 304].include?(status.to_i)
         delete_header CONTENT_TYPE
         delete_header CONTENT_LENGTH
         close
         [status.to_i, header, []]
       else
-        if block_given?
-          @block = block
-          [status.to_i, header, self]
-        else
-          [status.to_i, header, @body]
-        end
+        [status.to_i, header, BodyProxy.new(self){}]
       end
     end
-
     alias to_a finish           # For *response
+    alias to_ary finish         # For implicit-splat on Ruby 1.9.2
 
     def each(&callback)
       @body.each(&callback)
-      @buffered = true
-
-      if @block
-        @writer = callback
-        @block.call(self)
-      end
+      @writer = callback
+      @block.call(self)  if @block
     end
 
     # Append to body and update Content-Length.
     #
     # NOTE: Do not mix #write and direct #body access!
     #
-    def write(chunk)
-      buffered_body!
+    def write(str)
+      s = str.to_s
+      @length += s.bytesize unless chunked?
+      @writer.call s
 
-      @writer.call(chunk.to_s)
+      set_header(CONTENT_LENGTH, @length.to_s) unless chunked?
+      str
     end
 
     def close
-      @body.close if @body.respond_to?(:close)
+      body.close if body.respond_to?(:close)
     end
 
     def empty?
@@ -192,7 +184,7 @@ module Rack
         set_header SET_COOKIE, ::Rack::Utils.add_cookie_to_header(cookie_header, key, value)
       end
 
-      def delete_cookie(key, value = {})
+      def delete_cookie(key, value={})
         set_header SET_COOKIE, ::Rack::Utils.add_remove_cookie_to_header(get_header(SET_COOKIE), key, value)
       end
 
@@ -218,38 +210,6 @@ module Rack
 
       def etag= v
         set_header ETAG, v
-      end
-
-    protected
-
-      def buffered_body!
-        return if @buffered
-
-        if @body.is_a?(Array)
-          # The user supplied body was an array:
-          @body = @body.compact
-        else
-          # Turn the user supplied body into a buffered array:
-          body = @body
-          @body = Array.new
-
-          body.each do |part|
-            @writer.call(part.to_s)
-          end
-        end
-
-        @buffered = true
-      end
-
-      def append(chunk)
-        @body << chunk
-
-        unless chunked?
-          @length += chunk.bytesize
-          set_header(CONTENT_LENGTH, @length.to_s)
-        end
-
-        return chunk
       end
     end
 

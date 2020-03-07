@@ -1,6 +1,4 @@
-# frozen_string_literal: true
-
-require 'minitest/global_expectations/autorun'
+require 'minitest/autorun'
 require 'rack/session/abstract/id'
 
 describe Rack::Session::Abstract::SessionHash do
@@ -10,7 +8,7 @@ describe Rack::Session::Abstract::SessionHash do
     super
     store = Class.new do
       def load_session(req)
-        ["id", { foo: :bar, baz: :qux }]
+        ["id", {foo: :bar, baz: :qux}]
       end
       def session_exists?(req)
         true
@@ -42,12 +40,6 @@ describe Rack::Session::Abstract::SessionHash do
 
     it "it raises when fetching unknown keys without defaults" do
       lambda { hash.fetch(:unknown) }.must_raise KeyError
-    end
-  end
-
-  describe "#stringify_keys" do
-    it "returns hash or session hash with keys stringified" do
-      assert_equal({ "foo" => :bar, "baz" => :qux }, hash.send(:stringify_keys, hash).to_h)
     end
   end
 end

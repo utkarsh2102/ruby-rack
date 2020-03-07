@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 module Rack
   module Multipart
     class Generator
@@ -29,18 +27,21 @@ module Rack
 
       private
       def multipart?
+        multipart = false
+
         query = lambda { |value|
           case value
           when Array
-            value.any?(&query)
+            value.each(&query)
           when Hash
-            value.values.any?(&query)
+            value.values.each(&query)
           when Rack::Multipart::UploadedFile
-            true
+            multipart = true
           end
         }
+        @params.values.each(&query)
 
-        @params.values.any?(&query)
+        multipart
       end
 
       def flattened_params

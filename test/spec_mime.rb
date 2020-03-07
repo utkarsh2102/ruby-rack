@@ -1,6 +1,4 @@
-# frozen_string_literal: true
-
-require 'minitest/global_expectations/autorun'
+require 'minitest/autorun'
 require 'rack/mime'
 
 describe Rack::Mime do
