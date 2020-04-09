@@ -12,6 +12,7 @@ Build-Depends: debhelper-compat (= 12),
                ruby-bacon,
                ruby-concurrent (>= 1.0.3~),
                ruby-dalli,
+               ruby-minitest-global-expectations,
                thin
 Standards-Version: 4.5.0
 Vcs-Browser: https://salsa.debian.org/ruby-team/ruby-rack
