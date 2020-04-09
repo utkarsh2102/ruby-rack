@@ -4,7 +4,7 @@ exec 2>&1
 
 set -ex
 
-appdir=${ADTTMP:-/tmp}/app
+appdir=${AUTOPKGTEST_TMP:-/tmp}/app
 mkdir $appdir
 cd $appdir
 
