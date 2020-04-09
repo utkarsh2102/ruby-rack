@@ -3,7 +3,8 @@ Maintainer: Debian Ruby Extras Maintainers <pkg-ruby-extras-maintainers@lists.al
 Uploaders: Chris Lamb <lamby@debian.org>,
            Lucas Nussbaum <lucas@debian.org>,
            Youhei SASAKI <uwabami@gfd-dennou.org>,
-           Paul van Tilburg <paulvt@debian.org>
+           Paul van Tilburg <paulvt@debian.org>,
+           Utkarsh Gupta <utkarsh@debian.org>
 Section: ruby
 Priority: optional
 Build-Depends: debhelper-compat (= 12),
