@@ -1,33 +1,30 @@
 Source: ruby-rack
+Maintainer: Debian Ruby Extras Maintainers <pkg-ruby-extras-maintainers@lists.alioth.debian.org>
+Uploaders: Chris Lamb <lamby@debian.org>,
+           Lucas Nussbaum <lucas@debian.org>,
+           Youhei SASAKI <uwabami@gfd-dennou.org>,
+           Paul van Tilburg <paulvt@debian.org>
 Section: ruby
 Priority: optional
-Maintainer: Debian Ruby Extras Maintainers <pkg-ruby-extras-maintainers@lists.alioth.debian.org>
-Uploaders:
- Chris Lamb <lamby@debian.org>,
- Lucas Nussbaum <lucas@debian.org>,
- Youhei SASAKI <uwabami@gfd-dennou.org>,
- Paul van Tilburg <paulvt@debian.org>,
-Build-Depends:
- debhelper-compat (= 12),
- gem2deb,
- rake,
- ruby-bacon,
- ruby-concurrent (>= 1.0.3~),
- ruby-dalli,
- thin,
-Standards-Version: 4.4.1
-Vcs-Git: https://salsa.debian.org/ruby-team/ruby-rack.git
+Build-Depends: debhelper-compat (= 12),
+               gem2deb,
+               rake,
+               ruby-bacon,
+               ruby-concurrent (>= 1.0.3~),
+               ruby-dalli,
+               thin
+Standards-Version: 4.5.0
 Vcs-Browser: https://salsa.debian.org/ruby-team/ruby-rack
+Vcs-Git: https://salsa.debian.org/ruby-team/ruby-rack.git
 Homepage: https://rack.github.io/
 XS-Ruby-Versions: all
 
 Package: ruby-rack
 Architecture: all
 XB-Ruby-Versions: ${ruby:Versions}
-Depends:
- ruby | ruby-interpreter,
- ${misc:Depends},
- ${shlibs:Depends},
+Depends: ruby | ruby-interpreter,
+         ${misc:Depends},
+         ${shlibs:Depends}
 Breaks: ruby-sinatra (<< 2)
 Description: modular Ruby webserver interface
  Rack provides a minimal, modular and adaptable interface for developing
