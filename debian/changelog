@@ -1,9 +1,21 @@
-ruby-rack (2.1.1-2) UNRELEASED; urgency=medium
+ruby-rack (2.1.1-2) unstable; urgency=medium
 
+  [ Debian Janitor ]
   * Set upstream metadata fields: Bug-Database, Bug-Submit, Repository,
     Repository-Browse.
 
- -- Debian Janitor <janitor@jelmer.uk>  Sat, 14 Mar 2020 21:03:08 +0000
+  [ Utkarsh Gupta ]
+  * Shoot to unstable
+  * Enable tests :D
+  * Add BD on ruby-minitest-global-expectations
+  * Add runtime dependency on ruby-minitest-global-expectations
+  * Fix package wrt cme
+  * Use AUTOPKGTEST_TMP in tests as ADTTMP is deprecated
+  * Add myself as an uploader
+  * Add Rules-Requires-Root: no
+  * Add Breaks for ruby-rack-oauth2
+
+ -- Utkarsh Gupta <utkarsh@debian.org>  Fri, 10 Apr 2020 03:43:38 +0530
 
 ruby-rack (2.1.1-1) experimental; urgency=medium
 
