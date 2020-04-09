@@ -28,7 +28,8 @@ XB-Ruby-Versions: ${ruby:Versions}
 Depends: ruby | ruby-interpreter,
          ${misc:Depends},
          ${shlibs:Depends}
-Breaks: ruby-sinatra (<< 2)
+Breaks: ruby-sinatra (<< 2),
+        ruby-rack-oauth2 (<< 1.11)
 Description: modular Ruby webserver interface
  Rack provides a minimal, modular and adaptable interface for developing
  web applications in Ruby.  By wrapping HTTP requests and responses in
