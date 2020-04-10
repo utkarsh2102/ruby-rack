@@ -1,3 +1,10 @@
+ruby-rack (2.1.1-4) unstable; urgency=medium
+
+  * Remove ruby-minitest-global-expectations from Depends
+  * Add ruby-minitest-global-expectations for tests
+
+ -- Utkarsh Gupta <utkarsh@debian.org>  Fri, 10 Apr 2020 18:37:00 +0530
+
 ruby-rack (2.1.1-3) unstable; urgency=medium
 
   * Add patch to skip random failure
