@@ -26,7 +26,6 @@ Package: ruby-rack
 Architecture: all
 XB-Ruby-Versions: ${ruby:Versions}
 Depends: ruby | ruby-interpreter,
-         ruby-minitest-global-expectations,
          ${misc:Depends},
          ${shlibs:Depends}
 Breaks: ruby-sinatra (<< 2),
