@@ -1,5 +1,5 @@
 Source: ruby-rack
-Maintainer: Debian Ruby Extras Maintainers <pkg-ruby-extras-maintainers@lists.alioth.debian.org>
+Maintainer: Debian Ruby Team <pkg-ruby-extras-maintainers@lists.alioth.debian.org>
 Uploaders: Chris Lamb <lamby@debian.org>,
            Lucas Nussbaum <lucas@debian.org>,
            Youhei SASAKI <uwabami@gfd-dennou.org>,
