@@ -1,3 +1,21 @@
+ruby-rack (2.1.1-6) unstable; urgency=medium
+
+  [ Cédric Boutillier ]
+  * [ci skip] Update team name
+  * [ci skip] Add .gitattributes to keep unwanted files out
+    of the source package
+
+  [ Debian Janitor ]
+  * Apply multi-arch hints. + ruby-rack: Add :all qualifier
+    for ruby dependency.
+
+  [ Utkarsh Gupta ]
+  * When parsing cookies, only decode the values.
+    Patch utils to fix cookie parsing. (Fixes: CVE-2020-8184)
+    (Closes: #963477)
+
+ -- Utkarsh Gupta <utkarsh@debian.org>  Sat, 02 Jan 2021 17:42:02 +0530
+
 ruby-rack (2.1.1-5) unstable; urgency=medium
 
   * Add patch to use Dir.entries instead of Dir[glob] to prevent
