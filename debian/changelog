@@ -1,3 +1,12 @@
+ruby-rack (2.1.4-2) unstable; urgency=medium
+
+  * Revert "Drop all patches"
+    - Rack::Builder::parse_file#test_0006_strips
+      leading unicode byte order mark when present still
+      fails in i386 and stuff. Meh, I'll take a look later.
+
+ -- Utkarsh Gupta <utkarsh@debian.org>  Sun, 03 Jan 2021 17:49:29 +0530
+
 ruby-rack (2.1.4-1) unstable; urgency=medium
 
   [ Pirate Praveen ]
