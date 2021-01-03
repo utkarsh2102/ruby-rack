@@ -1,7 +1,9 @@
-require 'minitest/autorun'
+# frozen_string_literal: true
+
+require 'minitest/global_expectations/autorun'
 require 'rack'
 require 'rack/cascade'
-require 'rack/file'
+require 'rack/files'
 require 'rack/lint'
 require 'rack/urlmap'
 require 'rack/mock'
@@ -12,12 +14,12 @@ describe Rack::Cascade do
   end
 
   docroot = File.expand_path(File.dirname(__FILE__))
-  app1 = Rack::File.new(docroot)
+  app1 = Rack::Files.new(docroot)
 
   app2 = Rack::URLMap.new("/crash" => lambda { |env| raise "boom" })
 
   app3 = Rack::URLMap.new("/foo" => lambda { |env|
-                            [200, { "Content-Type" => "text/plain"}, [""]]})
+                            [200, { "Content-Type" => "text/plain" }, [""]]})
 
   it "dispatch onward on 404 and 405 by default" do
     cascade = cascade([app1, app2, app3])
@@ -26,7 +28,7 @@ describe Rack::Cascade do
     Rack::MockRequest.new(cascade).get("/toobad").must_be :not_found?
     Rack::MockRequest.new(cascade).get("/cgi/../..").must_be :client_error?
 
-    # Put is not allowed by Rack::File so it'll 405.
+    # Put is not allowed by Rack::Files so it'll 405.
     Rack::MockRequest.new(cascade).put("/foo").must_be :ok?
   end
 
