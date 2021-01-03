@@ -15,7 +15,7 @@ Build-Depends: debhelper-compat (= 12),
                ruby-dalli,
                ruby-minitest-global-expectations,
                thin
-Standards-Version: 4.5.0
+Standards-Version: 4.5.1
 Vcs-Browser: https://salsa.debian.org/ruby-team/ruby-rack
 Vcs-Git: https://salsa.debian.org/ruby-team/ruby-rack.git
 Homepage: https://rack.github.io/
