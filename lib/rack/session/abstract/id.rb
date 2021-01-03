@@ -56,14 +56,6 @@ module Rack
           end
         } unless {}.respond_to?(:transform_keys)
 
-        def transform_keys(&block)
-          hash = dup
-          each do |key, value|
-            hash[block.call(key)] = value
-          end
-          hash
-        end
-
         include Enumerable
         attr_writer :id
 
@@ -209,7 +201,7 @@ module Rack
         end
 
         def stringify_keys(other)
-          other.transform_keys(&:to_s)
+          other.to_hash.transform_keys(&:to_s)
         end
       end
 
@@ -460,7 +452,7 @@ module Rack
           def [](key)
             if key == "session_id"
               load_for_read!
-              id.public_id
+              id.public_id if id
             else
               super
             end
