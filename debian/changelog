@@ -1,3 +1,13 @@
+ruby-rack (2.1.4-1) UNRELEASED; urgency=medium
+
+  * Team upload
+  * New upstream version 2.1.4
+  * Bump Standards-Version to 4.5.1 (no changes needed)
+  * Drop patches applied upstream
+  * TODO: fix failing tests
+
+ -- Pirate Praveen <praveen@debian.org>  Sun, 03 Jan 2021 15:46:32 +0530
+
 ruby-rack (2.1.1-6) unstable; urgency=medium
 
   [ Cédric Boutillier ]
