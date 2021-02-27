@@ -1,1 +1,2 @@
 skip-random-failure.patch
+0002-Make-tests-pass-on-hosts-that-have-no-ipv4-connectiv.patch

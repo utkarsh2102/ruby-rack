@@ -1,3 +1,10 @@
+ruby-rack (2.1.4-3) unstable; urgency=medium
+
+  * Team upload.
+  * Fix tests when run on ipv6-only hosts (Closes: #979432)
+
+ -- Antonio Terceiro <terceiro@debian.org>  Sat, 27 Feb 2021 09:30:57 -0300
+
 ruby-rack (2.1.4-2) unstable; urgency=medium
 
   * Revert "Drop all patches"
