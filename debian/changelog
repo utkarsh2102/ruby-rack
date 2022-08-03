@@ -1,3 +1,13 @@
+ruby-rack (1.6.4-4+deb9u3) stretch-security; urgency=high
+
+  * Non-maintainer upload by the ELTS team.
+  * CVE-2022-30122: Prevent a Denial of Service (DoS) vulnerability in the HTTP
+    multipart parsing.
+  * CVE-2022-30123: Prevent a potential shell escape sequence injection
+    vulnerability caused through the logging system.
+
+ -- Chris Lamb <lamby@debian.org>  Wed, 03 Aug 2022 10:53:42 -0700
+
 ruby-rack (1.6.4-4+deb9u2) stretch-security; urgency=high
 
   * Non-maintainer upload by the LTS team.
