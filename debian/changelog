@@ -1,3 +1,13 @@
+ruby-rack (2.0.6-3+deb10u1) buster-security; urgency=medium
+
+  * Non-maintainer upload by the LTS team.
+  * CVE-2022-30122: Prevent a Denial of Service (DoS) vulnerability in the HTTP
+    multipart parsing.
+  * CVE-2022-30123: Prevent a potential shell escape sequence injection
+    vulnerability caused through the logging system.
+
+ -- Utkarsh Gupta <utkarsh@debian.org>  Sat, 27 Aug 2022 12:16:16 +0530
+
 ruby-rack (2.0.6-3) unstable; urgency=medium
 
   * Team upload.
