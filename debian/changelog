@@ -1,3 +1,19 @@
+ruby-rack (2.0.6-3+deb10u2) buster-security; urgency=high
+
+  * Non-maintainer upload by the LTS team. (Closes: #1029832)
+  * Add patch to use Dir.entries instead of Dir[glob] to prevent
+    user-specified glob metacharactersfix. (Fixes: CVE-2020-8161)
+  * When parsing cookies, only decode the values. Patch utils to fix
+    cookie parsing. (Fixes: CVE-2020-8184) (Closes: #963477)
+  * Add patch to fix ReDoS in Rack::Utils.get_byte_ranges.
+    (Fixes: CVE-2022-44570)
+  * Add patch to fix ReDoS vulnerability in multipart parser.
+    (Fixes: CVE-2022-44571)
+  * Add patch to forbid control characters in attributes.
+    (Fixes: CVE-2022-44572)
+
+ -- Utkarsh Gupta <utkarsh@debian.org>  Mon, 30 Jan 2023 05:46:25 +0530
+
 ruby-rack (2.0.6-3+deb10u1) buster-security; urgency=medium
 
   * Non-maintainer upload by the LTS team.
