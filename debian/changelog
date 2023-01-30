@@ -1,3 +1,13 @@
+ruby-rack (1.6.4-4+deb9u4) stretch-security; urgency=high
+
+  * Non-maintainer upload by the ELTS team. (Closes: #1029832)
+  * Add patch to fix ReDoS in Rack::Utils.byte_ranges.
+    (Fixes: CVE-2022-44570)
+  * Add patch to fix ReDoS vulnerability in multipart parser.
+    (Fixes: CVE-2022-44571)
+
+ -- Utkarsh Gupta <utkarsh@debian.org>  Mon, 30 Jan 2023 05:29:28 +0530
+
 ruby-rack (1.6.4-4+deb9u3) stretch-security; urgency=high
 
   * Non-maintainer upload by the ELTS team.
