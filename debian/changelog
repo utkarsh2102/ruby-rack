@@ -1,3 +1,11 @@
+ruby-rack (2.0.6-3+deb10u3) buster-security; urgency=high
+
+  * Non-maintainer upload by the LTS team.
+  * Add patch to limit all multipart parts, not just files. 
+    (Fixes: CVE-2023-27530)
+
+ -- Scarlett Moore <sgmoore@debian.org>  Tue, 28 Mar 2023 07:01:58 -0700
+
 ruby-rack (2.0.6-3+deb10u2) buster-security; urgency=high
 
   * Non-maintainer upload by the LTS team. (Closes: #1029832)
