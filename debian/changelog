@@ -1,11 +1,16 @@
 ruby-rack (2.0.6-3+deb10u3) buster-security; urgency=high
 
+  [ Scarlett Moore ]
   * Non-maintainer upload by the LTS team.
   * Add patch to limit all multipart parts, not just files.
     (Fixes: CVE-2023-27530)
-  * Add patch to split headers on commas,
-    then strip the strings in order to avoid ReDoS issues.
+  * Add patch to split headers on commas, then strip the strings in
+    order to avoid ReDoS issues.
     (Fixes:CVE-2023-27539)
+
+   [ Utkarsh Gupta ]
+   * Supervise the upload.
+   * Refresh patches, fix d/ch, and fix patch headers.
 
  -- Scarlett Moore <sgmoore@debian.org>  Tue, 28 Mar 2023 07:01:58 -0700
 
