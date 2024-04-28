@@ -1,0 +1,25 @@
+From 1ce1b05d20a1f0f82e602b47040fe352f0dda8ee Mon Sep 17 00:00:00 2001
+From: Krzysztof Rybka <krzysztof.rybka@gmail.com>
+Date: Wed, 17 Apr 2019 13:51:56 +0200
+Subject: Downcase type in-place
+
+---
+ lib/rack/media_type.rb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/rack/media_type.rb b/lib/rack/media_type.rb
+index 7975c2e0..12b0557e 100644
+--- a/lib/rack/media_type.rb
++++ b/lib/rack/media_type.rb
+@@ -13,7 +13,7 @@ module Rack
+       # http://www.w3.org/Protocols/rfc2616/rfc2616-sec3.html#sec3.7
+       def type(content_type)
+         return nil unless content_type
+-        content_type.split(SPLIT_PATTERN, 2).first.downcase
++        content_type.split(SPLIT_PATTERN, 2).first.tap &:downcase!
+       end
+ 
+       # The media type parameters provided in CONTENT_TYPE as a Hash, or
+-- 
+2.30.2
+

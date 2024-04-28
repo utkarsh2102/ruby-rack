@@ -7,3 +7,8 @@ CVE-2022-44571.patch
 CVE-2022-44572.patch
 CVE-2023-27530.patch
 CVE-2023-27539.patch
+0001-Optimize-Rack-MediaType.params.patch
+0002-Downcase-type-in-place.patch
+0003-Avoid-2nd-degree-polynomial-regexp-in-MediaType.patch
+0004-Return-an-empty-array-when-ranges-are-too-large.patch
+0005-Fixing-ReDoS-in-header-parsing.patch
