@@ -1,0 +1,46 @@
+From c0e4ccd380d93ae8603485bc4be98f78fdbb6033 Mon Sep 17 00:00:00 2001
+From: Aaron Patterson <tenderlove@ruby-lang.org>
+Date: Tue, 13 Feb 2024 13:34:34 -0800
+Subject: Return an empty array when ranges are too large
+
+If the sum of the requested ranges is larger than the file itself,
+return an empty array. In other words, refuse to respond with any bytes.
+
+[CVE-2024-26141]
+---
+ lib/rack/utils.rb  | 3 +++
+ test/spec_utils.rb | 4 ++++
+ 2 files changed, 7 insertions(+)
+
+diff --git a/lib/rack/utils.rb b/lib/rack/utils.rb
+index 599cd027..e08f93b5 100644
+--- a/lib/rack/utils.rb
++++ b/lib/rack/utils.rb
+@@ -426,6 +426,9 @@ module Rack
+         end
+         ranges << (r0..r1)  if r0 <= r1
+       end
++
++      return [] if ranges.map(&:size).inject(0, :+) > size
++
+       ranges
+     end
+     module_function :byte_ranges
+diff --git a/test/spec_utils.rb b/test/spec_utils.rb
+index 5b1841cf..3acf59c2 100644
+--- a/test/spec_utils.rb
++++ b/test/spec_utils.rb
+@@ -467,6 +467,10 @@ describe Rack::Utils do
+ end
+ 
+ describe Rack::Utils, "byte_range" do
++  it "returns an empty list if the sum of the ranges is too large" do
++    Rack::Utils.byte_ranges({ "HTTP_RANGE" => "bytes=0-20,0-500" }, 500).should.equal []
++  end
++
+   should "ignore missing or syntactically invalid byte ranges" do
+     Rack::Utils.byte_ranges({},500).should.equal nil
+     Rack::Utils.byte_ranges({"HTTP_RANGE" => "foobar"},500).should.equal nil
+-- 
+2.30.2
+
