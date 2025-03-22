@@ -1,3 +1,13 @@
+ruby-rack (2.1.4-3+deb11u3) bullseye-security; urgency=medium
+
+  * Non-maintainer upload by the LTS Team.
+  * CVE-2025-25184: Log Injection in Rack::CommonLogger
+  * CVE-2025-27111: Log Injection in Rack::Sendfile
+  * CVE-2025-27610: Local file inclusion in Rack::Static
+  * Fix FTBFS with current ruby2.7
+
+ -- Adrian Bunk <bunk@debian.org>  Sat, 22 Mar 2025 13:33:04 +0200
+
 ruby-rack (2.1.4-3+deb11u2) bullseye-security; urgency=medium
 
   * Non-maintainer upload.
