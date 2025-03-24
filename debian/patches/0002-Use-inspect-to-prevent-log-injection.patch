@@ -1,0 +1,49 @@
+From e55911015e909dfa75c094aafc8bdcb65fb5d49c Mon Sep 17 00:00:00 2001
+From: Samuel Williams <samuel.williams@oriontransfer.co.nz>
+Date: Sat, 22 Feb 2025 16:37:33 +1300
+Subject: Use `#inspect` to prevent log injection.
+
+---
+ lib/rack/sendfile.rb  |  2 +-
+ test/spec_sendfile.rb | 12 ++++++++++++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/lib/rack/sendfile.rb b/lib/rack/sendfile.rb
+index bdb7cf2f..a34d0740 100644
+--- a/lib/rack/sendfile.rb
++++ b/lib/rack/sendfile.rb
+@@ -133,7 +133,7 @@ module Rack
+           end
+         when '', nil
+         else
+-          env[RACK_ERRORS].puts "Unknown x-sendfile variation: '#{type}'.\n"
++          env[RACK_ERRORS].puts "Unknown x-sendfile variation: #{type.inspect}"
+         end
+       end
+       [status, headers, body]
+diff --git a/test/spec_sendfile.rb b/test/spec_sendfile.rb
+index 18689857..5892f22e 100644
+--- a/test/spec_sendfile.rb
++++ b/test/spec_sendfile.rb
+@@ -41,6 +41,18 @@ describe Rack::Sendfile do
+     end
+   end
+ 
++  it "does nothing and logs to rack.errors when incorrect X-Sendfile-Type header present" do
++    io = StringIO.new
++    request 'HTTP_X_SENDFILE_TYPE' => 'X-Banana', 'rack.errors' => io do |response|
++      response.must_be :ok?
++      response.body.must_equal 'Hello World'
++      response.headers.wont_include 'X-Sendfile'
++
++      io.rewind
++      io.read.must_equal "Unknown x-sendfile variation: \"X-Banana\"\n"
++    end
++  end
++
+   it "sets X-Sendfile response header and discards body" do
+     request 'HTTP_X_SENDFILE_TYPE' => 'X-Sendfile' do |response|
+       response.must_be :ok?
+-- 
+2.30.2
+

@@ -1,3 +1,13 @@
+ruby-rack (2.0.6-3+deb10u5) buster-security; urgency=medium
+
+  * Non-maintainer upload by the ELTS Team.
+  * CVE-2025-25184: Log Injection in Rack::CommonLogger
+  * CVE-2025-27111: Log Injection in Rack::Sendfile
+  * CVE-2025-27610: Local file inclusion in Rack::Static
+  * Disable flaky autopkgtest.
+
+ -- Adrian Bunk <bunk@debian.org>  Sat, 22 Mar 2025 19:24:28 +0200
+
 ruby-rack (2.0.6-3+deb10u4) buster-security; urgency=medium
 
   * Non-maintainer upload by the LTS Team.
