@@ -1,0 +1,28 @@
+From f4dafb8518e483c8c2cdebaf03b9c248b5129c0b Mon Sep 17 00:00:00 2001
+From: Samuel Williams <samuel.williams@oriontransfer.co.nz>
+Date: Sat, 8 Mar 2025 11:13:39 +1300
+Subject: Use a fully resolved file path when confirming if a file can be
+ served by `Rack::Static`.
+
+---
+ lib/rack/static.rb | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/rack/static.rb b/lib/rack/static.rb
+index 074133d5..8551e579 100644
+--- a/lib/rack/static.rb
++++ b/lib/rack/static.rb
+@@ -108,8 +108,9 @@ module Rack
+ 
+     def call(env)
+       path = env[PATH_INFO]
++      actual_path = Utils.clean_path_info(::URI::DEFAULT_PARSER.unescape(path))
+ 
+-      if can_serve(path)
++      if can_serve(actual_path)
+         env["PATH_INFO"] = (path =~ /\/$/ ? path + @index : @urls[path]) if overwrite_file_path(path)
+         path = env["PATH_INFO"]
+         response = @file_server.call(env)
+-- 
+2.30.2
+

@@ -9,3 +9,6 @@ CVE-2022-44571.patch
 CVE-2023-27539.patch
 0001-Return-an-empty-array-when-ranges-are-too-large.patch
 0002-Fixing-ReDoS-in-header-parsing.patch
+0001-Escape-non-printable-characters-when-logging.patch
+0002-Use-inspect-to-prevent-log-injection.patch
+0003-Use-a-fully-resolved-file-path-when-confirming-if-a-.patch

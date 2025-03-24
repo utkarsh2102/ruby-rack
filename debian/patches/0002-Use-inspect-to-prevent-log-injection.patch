@@ -1,0 +1,25 @@
+From b63ac2d337e1952f95b2326e3a917c7e43d6ce88 Mon Sep 17 00:00:00 2001
+From: Samuel Williams <samuel.williams@oriontransfer.co.nz>
+Date: Sat, 22 Feb 2025 16:37:33 +1300
+Subject: Use `#inspect` to prevent log injection.
+
+---
+ lib/rack/sendfile.rb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/rack/sendfile.rb b/lib/rack/sendfile.rb
+index 4a9b428b..fbecbc2d 100644
+--- a/lib/rack/sendfile.rb
++++ b/lib/rack/sendfile.rb
+@@ -135,7 +135,7 @@ module Rack
+           end
+         when '', nil
+         else
+-          env['rack.errors'].puts "Unknown x-sendfile variation: '#{type}'.\n"
++          env['rack.errors'].puts "Unknown x-sendfile variation: #{type.inspect}"
+         end
+       end
+       [status, headers, body]
+-- 
+2.30.2
+

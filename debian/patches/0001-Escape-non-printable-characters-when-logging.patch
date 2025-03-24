@@ -1,0 +1,35 @@
+From a977b60975ab8a37102db6e7f8e6b76ec817ed27 Mon Sep 17 00:00:00 2001
+From: Jeremy Evans <code@jeremyevans.net>
+Date: Tue, 11 Feb 2025 19:10:05 -0800
+Subject: Escape non-printable characters when logging.
+
+---
+ lib/rack/commonlogger.rb | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/lib/rack/commonlogger.rb b/lib/rack/commonlogger.rb
+index e3c4f4f6..afe607ca 100644
+--- a/lib/rack/commonlogger.rb
++++ b/lib/rack/commonlogger.rb
+@@ -21,7 +21,7 @@ module Rack
+     #   lilith.local - - [07/Aug/2006 23:58:02 -0400] "GET / HTTP/1.1" 500 -
+     #
+     #   %{%s - %s [%s] "%s %s%s %s" %d %s\n} %
+-    FORMAT = %{%s - %s [%s] "%s %s%s %s" %d %s %0.4f\n}
++    FORMAT = %{%s - %s [%s] "%s %s%s %s" %d %s %0.4f }
+ 
+     def initialize(app, logger=nil)
+       @app = app
+@@ -54,7 +54,8 @@ module Rack
+         length,
+         now - began_at ]
+ 
+-      msg.gsub!(/[^[:print:]\n]/) { |c| "\\x#{c.ord}" }
++      msg.gsub!(/[^[:print:]]/) { |c| sprintf("\\x%x", c.ord) }
++      msg[-1] = "\n"
+ 
+       logger = @logger || env['rack.errors']
+       # Standard library logger doesn't support write but it supports << which actually
+-- 
+2.30.2
+
