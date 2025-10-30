@@ -16,3 +16,4 @@ CVE-2023-27539.patch
 0004-Use-a-fully-resolved-file-path-when-confirming-if-a-.patch
 0005-Remove-leading-dot-to-fix-compatibility-with-latest-.patch
 CVE-2025-32441.patch
+CVE-2025-46727.patch
