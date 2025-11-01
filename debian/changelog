@@ -1,3 +1,25 @@
+ruby-rack (2.1.4-3+deb11u4) bullseye-security; urgency=high
+
+  * Add patch to fix:
+    - CVE-2025-32441: Rack session can be restored after deletion.
+    - CVE-2025-46727: Unbounded parameter parsing in Rack::QueryParser
+      can lead to memory exhaustion.
+    - CVE-2025-59830: Unbounded parameter parsing in Rack::QueryParser
+      can lead to memory exhaustion via semicolon-separated parameters.
+    - CVE-2025-61770: Unbounded multipart preamble buffering enables DoS
+      (memory exhaustion).
+    - CVE-2025-61771: Multipart parser buffers large non‑file fields
+      entirely in memory, enabling DoS (memory exhaustion).
+    - CVE-2025-61772: Multipart parser buffers unbounded per-part headers,
+      enabling DoS (memory exhaustion).
+    - CVE-2025-61919 Unbounded read in Rack::Request form parsing can lead
+      to memory exhaustion.
+    - CVE-2025-61780 Improper handling of headers in Rack::Sendfile may
+      allow proxy bypass.
+    - Closes: #1104927, #1116431, #1117855, #1117856, #1117627, #1117628
+
+ -- Utkarsh Gupta <utkarsh@ubuntu.com>  Thu, 30 Oct 2025 16:34:03 +0100
+
 ruby-rack (2.1.4-3+deb11u3) bullseye-security; urgency=medium
 
   * Non-maintainer upload by the LTS Team.
