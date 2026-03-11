@@ -1,3 +1,13 @@
+ruby-rack (2.1.4-3+deb11u5) bullseye-security; urgency=high
+
+  * Add patch to fix:
+    - CVE-2026-25500: XSS injection via malicious filename
+      in `Rack::Directory`. (Closes: #1128480)
+    - CVE-2026-22860: Directory traversal via root prefix
+      bypass in `Rack::Directory`. (Closes: #1128479)
+
+ -- Utkarsh Gupta <utkarsh@debian.org>  Thu, 05 Mar 2026 14:43:21 +0530
+
 ruby-rack (2.1.4-3+deb11u4) bullseye-security; urgency=high
 
   * Add patch to fix:
